@@ -33,6 +33,14 @@
                        transition: opacity .7s ease, transform .7s ease; }
     .wedding-message.show { opacity: 1; transform: none; }
     .wedding-message h2 { margin: 6px 0; }
+    .wedding-stage.drag-on svg { touch-action: none; }
+    .wedding-stage svg { user-select: none; -webkit-user-select: none; }
+    #malaB .halo { opacity: 0; }
+    #malaB.grabbable { cursor: grab; }
+    #malaB.grabbable.grabbing { cursor: grabbing; }
+    #malaB.grabbable .halo { animation: haloPulse 1s ease-in-out infinite alternate; }
+    @keyframes haloPulse { from { opacity: .1; } to { opacity: .95; } }
+    #dropZone { transition: opacity .2s; }
     .str { animation: strSway 3s ease-in-out infinite alternate; }
     @keyframes strSway { from { transform: rotate(-2deg); } to { transform: rotate(2deg); } }
 
@@ -276,11 +284,16 @@
             </g>
           </g>
 
+          <!-- Glow ring around the groom's neck, shown while dragging -->
+          <circle id="dropZone" cx="300" cy="176" r="46" fill="none" stroke="#ffd166" stroke-width="3" stroke-dasharray="6 6" style="opacity:0"/>
+
           <!-- Heart between the couple -->
           <text id="sceneHeart" x="252" y="100" text-anchor="middle" font-size="30" opacity="0">💖</text>
 
           <!-- Garlands (drawn on top, centred on their own origin) -->
           <g id="malaB" style="transform: translate(60px, 242px) scale(0.8)">
+            <circle class="hit" r="38" fill="transparent"/>
+            <circle class="halo" r="38" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-dasharray="5 6"/>
             <ellipse rx="22" ry="28" pathLength="154" fill="none" stroke="#ff9f1c" stroke-width="10" stroke-linecap="round" stroke-dasharray="0.1 10.9"/>
             <ellipse rx="22" ry="28" pathLength="154" fill="none" stroke="#fff3c4" stroke-width="5" stroke-linecap="round" stroke-dasharray="0.1 10.9" stroke-dashoffset="-5.5"/>
             <path d="M0,28 L0,40" stroke="#e07a00" stroke-width="1.6"/>

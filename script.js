@@ -259,6 +259,7 @@ function startProposalSite() {
 
   function resetWedding() {
     weddingRun += 1;
+    if (dragCleanup) dragCleanup();
     wedIds.forEach((id) => {
       const el = $(id);
       if (el && el.getAnimations) el.getAnimations().forEach((a) => a.cancel());
@@ -269,6 +270,118 @@ function startProposalSite() {
     $("weddingNextBtn").classList.add("hidden");
     setCaption("");
     clearShower();
+  }
+
+  /* Let the person drag the bride's mala to the groom's neck. Resolves with where it was dropped. */
+  let dragCleanup = null;
+
+  function waitForGarland() {
+    return new Promise((resolve) => {
+      const svg = $("weddingSvg");
+      const mala = $("malaB");
+      const zone = $("dropZone");
+      const stage = document.querySelector(".wedding-stage");
+      const home = { x: 60 + WALK, y: 242 };
+      const target = { x: 300, y: 176 };
+      let pos = { x: home.x, y: home.y };
+      let dragging = false;
+      let returning = false;
+      let offset = { x: 0, y: 0 };
+      let moved = 0;
+      let last = null;
+      let idleTimer = 0;
+
+      const place = (x, y, scale) => {
+        pos = { x, y };
+        mala.style.transform = `translate(${x}px, ${y}px) scale(${scale})`;
+      };
+      const toSvg = (event) => {
+        const m = svg.getScreenCTM();
+        return new DOMPoint(event.clientX, event.clientY).matrixTransform(m.inverse());
+      };
+      const distToTarget = () => Math.hypot(pos.x - target.x, pos.y - target.y);
+
+      mala.getAnimations().forEach((a) => a.cancel());
+      place(home.x, home.y, 0.8);
+      mala.classList.add("grabbable");
+      stage.classList.add("drag-on");
+      zone.style.opacity = "0.45";
+      setCaption("Drag her mala to his neck 💐 (or just tap it)");
+      idleTimer = window.setTimeout(() => {
+        setCaption("Hold the garland and drag it to him 👆");
+      }, 7000);
+
+      function onDown(event) {
+        if (returning) return;
+        event.preventDefault();
+        dragging = true;
+        moved = 0;
+        const p = toSvg(event);
+        last = p;
+        offset = { x: pos.x - p.x, y: pos.y - p.y };
+        mala.setPointerCapture(event.pointerId);
+        mala.classList.add("grabbing");
+        place(pos.x, pos.y, 0.95);
+      }
+
+      function onMove(event) {
+        if (!dragging) return;
+        event.preventDefault();
+        const p = toSvg(event);
+        moved += Math.hypot(p.x - last.x, p.y - last.y);
+        last = p;
+        const x = Math.min(385, Math.max(15, p.x + offset.x));
+        const y = Math.min(295, Math.max(40, p.y + offset.y));
+        place(x, y, 0.95);
+        zone.style.opacity = distToTarget() < 75 ? "1" : "0.45";
+      }
+
+      function onUp() {
+        if (!dragging) return;
+        dragging = false;
+        mala.classList.remove("grabbing");
+        const tapped = moved < 6;
+
+        if (tapped || distToTarget() < 75) {
+          finish();
+          return;
+        }
+
+        // Dropped too far away: the garland floats back to her hands.
+        returning = true;
+        zone.style.opacity = "0.45";
+        const from = `translate(${pos.x}px, ${pos.y}px) scale(0.95)`;
+        const to = `translate(${home.x}px, ${home.y}px) scale(0.8)`;
+        mala.animate([{ transform: from }, { transform: to }],
+          { duration: 450, easing: "ease-out" }).finished
+          .then(() => { place(home.x, home.y, 0.8); returning = false; })
+          .catch(() => {});
+      }
+
+      function cleanup() {
+        window.clearTimeout(idleTimer);
+        mala.removeEventListener("pointerdown", onDown);
+        mala.removeEventListener("pointermove", onMove);
+        mala.removeEventListener("pointerup", onUp);
+        mala.removeEventListener("pointercancel", onUp);
+        mala.classList.remove("grabbable", "grabbing");
+        stage.classList.remove("drag-on");
+        zone.style.opacity = "0";
+        dragCleanup = null;
+      }
+
+      function finish() {
+        const where = { x: pos.x, y: pos.y };
+        cleanup();
+        resolve(where);
+      }
+
+      mala.addEventListener("pointerdown", onDown);
+      mala.addEventListener("pointermove", onMove);
+      mala.addEventListener("pointerup", onUp);
+      mala.addEventListener("pointercancel", onUp);
+      dragCleanup = cleanup;
+    });
   }
 
   async function playWedding() {
@@ -299,24 +412,23 @@ function startProposalSite() {
       bob.cancel();
       if (!alive()) return;
 
-      // 2. The bride garlands the groom, and he bows his head.
-      setCaption("She welcomes him with her mala 💐");
-      await sleep(500);
+      // 2. YOU drag the bride's mala to the groom's neck.
+      const drop = await waitForGarland();
       if (!alive()) return;
+      setCaption("Perfect! 💐");
 
-      const t1 = 2200;
+      const t1 = 1700;
       $("groomHead").animate([
         { transform: "translateY(0)" },
-        { offset: 0.35, transform: "translateY(0)" },
-        { offset: 0.55, transform: "translateY(12px)" },
+        { offset: 0.3, transform: "translateY(0)" },
+        { offset: 0.5, transform: "translateY(12px)" },
         { offset: 0.85, transform: "translateY(12px)" },
         { transform: "translateY(0)" }
       ], { duration: t1, easing: "ease-in-out" });
 
       await $("malaB").animate([
-        { transform: `translate(${60 + WALK}px, 242px) scale(0.8)`, easing: "ease-out" },
-        { offset: 0.4, transform: "translate(262px, 100px) scale(0.88)", easing: "ease-in-out" },
-        { offset: 0.65, transform: "translate(300px, 72px) scale(0.85)", easing: "ease-in" },
+        { transform: `translate(${drop.x}px, ${drop.y}px) scale(0.95)`, easing: "ease-out" },
+        { offset: 0.45, transform: "translate(300px, 72px) scale(0.85)", easing: "ease-in" },
         { transform: "translate(300px, 190px) scale(1)" }
       ], { duration: t1, fill: "forwards" }).finished;
       if (!alive()) return;
