@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#172d28">
+  <meta name="description" content="A little story, made with love.">
+  <title>A Little Story for You ❤️</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient" aria-hidden="true"><span></span><span></span><span></span></div>
+  <main class="app">
+    <section id="intro" class="screen active">
+      <div class="eyebrow">A LITTLE SOMETHING FOR YOU</div>
+      <div class="heart-mark">♡</div>
+      <h1>Some stories begin<br><em>with a simple hello.</em></h1>
+      <p class="lead">And some become special before two people even meet.</p>
+      <button id="startBtn" class="primary">Begin our little story <span>→</span></button>
+      <p class="tiny">Best experienced with sound on</p>
+    </section>
+
+    <section id="questions" class="screen" aria-live="polite">
+      <div class="eyebrow">BEFORE THE BIG QUESTION</div>
+      <div class="progress"><div id="progressFill"></div></div>
+      <p id="questionCount" class="tiny">QUESTION 1 OF 3</p>
+      <h2 id="questionTitle">What makes our conversations special?</h2>
+      <div id="answers" class="answers"></div>
+      <p id="answerHint" class="hint" role="status"></p>
+      <button id="nextQuestionBtn" class="primary" disabled>Continue <span>→</span></button>
+    </section>
+
+    <section id="proposal" class="screen">
+      <div class="eyebrow">A MOMENT I'VE IMAGINED</div>
+      <h2 class="section-title">A little question from my heart…</h2>
+      <div class="video-shell">
+        <video id="proposalVideo" playsinline controls preload="metadata" poster="assets/images/proposal-poster.jpg">
+          <source src="assets/videos/proposal.mp4" type="video/mp4">
+          Your browser does not support HTML video.
+        </video>
+        <div id="proposalFallback" class="video-fallback hidden">
+          <strong>Your proposal video will appear here.</strong>
+          <span>Add your generated clip at <code>assets/videos/proposal.mp4</code>.</span>
+        </div>
+      </div>
+      <h1 class="proposal-question">Will you be mine? <span>❤️</span></h1>
+      <p class="lead small-lead">No pressure. Whatever you feel, I want you to feel comfortable being honest.</p>
+      <div class="choice-row">
+        <button id="yesBtn" class="primary yes-btn">Yes ❤️</button>
+        <button id="noBtn" class="secondary">Not yet 🙈</button>
+      </div>
+      <p id="choiceMessage" class="hint" role="status"></p>
+    </section>
+
+    <section id="celebration" class="screen">
+      <div class="eyebrow">A NEW LITTLE MEMORY</div>
+      <div class="heart-mark pulse">♥</div>
+      <h1>That made me<br><em>really happy.</em></h1>
+      <p class="lead">Here's to the possibility of turning online conversations into real-life memories, one day at a time.</p>
+      <div class="video-shell">
+        <video id="celebrationVideo" playsinline controls preload="metadata" poster="assets/images/celebration-poster.jpg">
+          <source src="assets/videos/celebration.mp4" type="video/mp4">
+          Your browser does not support HTML video.
+        </video>
+        <div id="celebrationFallback" class="video-fallback hidden">
+          <strong>Your second video will appear here.</strong>
+          <span>Add your generated clip at <code>assets/videos/celebration.mp4</code>.</span>
+        </div>
+      </div>
+      <button id="finalBtn" class="primary">One last thing <span>→</span></button>
+    </section>
+
+    <section id="final" class="screen">
+      <div class="eyebrow">UNTIL THAT DAY</div>
+      <div class="heart-mark">♡</div>
+      <h1>From a simple online hello<br><em>to a beautiful dream.</em></h1>
+      <p class="lead">Maybe we haven't met yet, but I hope one day we can turn these little dreams into real memories.</p>
+      <p class="signature">Made with care, just for you. ❤️</p>
+      <button id="restartBtn" class="text-button">Watch our little story again</button>
+    </section>
+  </main>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
