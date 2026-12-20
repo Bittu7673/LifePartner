@@ -36,6 +36,28 @@ function startProposalSite() {
   // Your WhatsApp number, with country code and no +, spaces or hyphens.
   const WHATSAPP_NUMBER = "918617027673";
 
+  // Popups shown one by one each time "Not yet" is clicked.
+  const guiltSteps = [
+    { emoji: "🥺", title: "Why are you so cruel?",
+      text: "I made this whole little story for you… and you pressed Not yet?",
+      think: "Hmm, let me think 🤔", yes: "Okay, Yes ❤️" },
+    { emoji: "🤔", title: "Think about your decision",
+      text: "Are you really sure? Close your eyes, take a deep breath and think once more.",
+      think: "Thinking… 🙈", yes: "I thought. Yes ❤️" },
+    { emoji: "😢", title: "My heart just cracked a little",
+      text: "Only one tiny word can fix it. Guess which one? 😅",
+      think: "Still thinking 🙃", yes: "Fine, Yes ❤️" },
+    { emoji: "🐶", title: "Look at this sad puppy face",
+      text: "This is me right now. Please don't make the puppy cry.",
+      think: "Poor puppy… 🥹", yes: "Yes, for the puppy ❤️" },
+    { emoji: "🙏", title: "Pretty please?",
+      text: "I promise to be a good listener and to never skip our good-morning chats.",
+      think: "Hmm… 😏", yes: "Okay okay, Yes ❤️" },
+    { emoji: "😂", title: "This button is officially broken",
+      text: "It only works for Yes. Try the other one, it's much friendlier 😉",
+      think: "Try again 😈", yes: "Yes ❤️" }
+  ];
+
   let questionIndex = 0;
   let selectedAnswer = null;
   let answers = [];
@@ -79,7 +101,6 @@ function startProposalSite() {
     const whatsappUrl =
       `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
 
-    // Opens WhatsApp with the answers pre-filled. She must press Send.
     window.open(whatsappUrl, "_blank", "noopener,noreferrer");
   }
 
@@ -136,6 +157,60 @@ function startProposalSite() {
     });
   }
 
+  /* ---------- Yes: go to celebration, second video plays automatically ---------- */
+  function goYes() {
+    closeGuilt();
+    $("proposalVideo").pause();
+    showScreen("celebration");
+
+    const video = $("celebrationVideo");
+    video.currentTime = 0;
+    video.play().catch(() => {
+      showToast("Tap play on the video to watch the celebration.");
+    });
+  }
+
+  /* ---------- Not yet: guilt-trip popups ---------- */
+  function openGuilt() {
+    const step = guiltSteps[Math.min(noCount, guiltSteps.length - 1)];
+    noCount += 1;
+
+    $("guiltEmoji").textContent = step.emoji;
+    $("guiltTitle").textContent = step.title;
+    $("guiltText").textContent = step.text;
+    $("guiltThink").textContent = step.think;
+    $("guiltYes").textContent = step.yes;
+    $("guiltModal").classList.remove("hidden");
+    $("guiltYes").focus();
+  }
+
+  function closeGuilt() {
+    $("guiltModal").classList.add("hidden");
+  }
+
+  function afterGuiltClosed() {
+    closeGuilt();
+
+    // The "Not yet" button hops away and Yes grows a little each time.
+    const x = (Math.random() - 0.5) * 220;
+    const y = (Math.random() - 0.5) * 140;
+    $("noBtn").style.transform = `translate(${x}px, ${y}px)`;
+    $("yesBtn").style.transform = `scale(${Math.min(1 + noCount * 0.06, 1.4)})`;
+    $("choiceMessage").textContent = "Take your time… but I'm waiting 🥹";
+  }
+
+  $("noBtn").addEventListener("click", openGuilt);
+  $("guiltThink").addEventListener("click", afterGuiltClosed);
+  $("guiltYes").addEventListener("click", goYes);
+  $("yesBtn").addEventListener("click", goYes);
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && !$("guiltModal").classList.contains("hidden")) {
+      afterGuiltClosed();
+    }
+  });
+
+  /* ---------- Navigation ---------- */
   $("startBtn").addEventListener("click", () => {
     questionIndex = 0;
     answers = [];
@@ -162,41 +237,24 @@ function startProposalSite() {
     }
   });
 
-  $("yesBtn").addEventListener("click", () => {
-    sendAnswersToWhatsApp("YES ❤️");
-
-    showScreen("celebration");
-
-    const video = $("celebrationVideo");
-    video.currentTime = 0;
-    video.play().catch(() => {
-      showToast("Tap play on the video to watch the celebration.");
-    });
-  });
-
-  $("noBtn").addEventListener("click", () => {
-    sendAnswersToWhatsApp("NOT YET 🙈");
-
-    noCount += 1;
-    const messages = [
-      "That's completely okay. Take your time. ❤️",
-      "No pressure at all — your feelings matter. ❤️",
-      "You can be honest with me. There's no rush. 🌷"
-    ];
-
-    $("choiceMessage").textContent =
-      messages[Math.min(noCount - 1, messages.length - 1)];
-  });
-
   $("finalBtn").addEventListener("click", () => {
+    $("celebrationVideo").pause();
     showScreen("final");
+  });
+
+  /* ---------- WhatsApp: only when this button is tapped ---------- */
+  $("shareBtn").addEventListener("click", () => {
+    sendAnswersToWhatsApp("YES ❤️");
   });
 
   $("restartBtn").addEventListener("click", () => {
     $("proposalVideo").pause();
     $("celebrationVideo").pause();
     $("choiceMessage").textContent = "";
+    $("noBtn").style.transform = "";
+    $("yesBtn").style.transform = "";
     noCount = 0;
+    closeGuilt();
     showScreen("intro");
   });
 

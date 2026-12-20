@@ -7,6 +7,23 @@
   <meta name="description" content="A little story, made with love.">
   <title>A Little Story for You ❤️</title>
   <link rel="stylesheet" href="style.css">
+  <style>
+    .hidden { display: none !important; }
+    #noBtn, #yesBtn { transition: transform .25s ease; }
+    .choice-row { flex-wrap: wrap; gap: 12px; }
+
+    /* "Not yet" popup */
+    .guilt { position: fixed; inset: 0; z-index: 50; display: flex; align-items: center; justify-content: center;
+             padding: 20px; background: rgba(8, 18, 15, .72); backdrop-filter: blur(4px); }
+    .guilt-card { width: min(420px, 100%); text-align: center; padding: 28px 22px; border-radius: 22px;
+                  background: #1d3a33; color: #fff; border: 1px solid rgba(255,255,255,.14);
+                  box-shadow: 0 20px 60px rgba(0,0,0,.45); animation: guiltPop .28s ease; }
+    .guilt-emoji { font-size: 54px; line-height: 1; margin-bottom: 10px; }
+    .guilt-card h3 { margin: 0 0 8px; font-size: 24px; }
+    .guilt-card p { margin: 0 0 20px; opacity: .9; line-height: 1.5; }
+    .guilt-actions { display: flex; flex-direction: column; gap: 10px; }
+    @keyframes guiltPop { from { transform: scale(.85); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+  </style>
 </head>
 <body>
   <div class="ambient" aria-hidden="true"><span></span><span></span><span></span></div>
@@ -40,7 +57,7 @@
         </video>
         <div id="proposalFallback" class="video-fallback hidden">
           <strong>Your proposal video will appear here.</strong>
-          <span>Add your generated clip at <code>assets/videos/proposal.mp4</code>.</span>
+          <span>Add your generated clip as <code>proposal.mp4</code>.</span>
         </div>
       </div>
       <h1 class="proposal-question">Will you be mine? <span>❤️</span></h1>
@@ -64,7 +81,7 @@
         </video>
         <div id="celebrationFallback" class="video-fallback hidden">
           <strong>Your second video will appear here.</strong>
-          <span>Add your generated clip at <code>assets/videos/celebration.mp4</code>.</span>
+          <span>Add your generated clip as <code>celebration.mp4</code>.</span>
         </div>
       </div>
       <button id="finalBtn" class="primary">One last thing <span>→</span></button>
@@ -76,9 +93,24 @@
       <h1>From a simple online hello<br><em>to a beautiful dream.</em></h1>
       <p class="lead">Maybe we haven't met yet, but I hope one day we can turn these little dreams into real memories.</p>
       <p class="signature">Made with care, just for you. ❤️</p>
+      <p class="tiny">Tap below to send me your answers 💌</p>
+      <button id="shareBtn" class="primary">Send my answers on WhatsApp 💬</button>
       <button id="restartBtn" class="text-button">Watch our little story again</button>
     </section>
   </main>
+
+  <div id="guiltModal" class="guilt hidden" role="dialog" aria-modal="true" aria-labelledby="guiltTitle">
+    <div class="guilt-card">
+      <div id="guiltEmoji" class="guilt-emoji">🥺</div>
+      <h3 id="guiltTitle"></h3>
+      <p id="guiltText"></p>
+      <div class="guilt-actions">
+        <button id="guiltThink" class="secondary" type="button"></button>
+        <button id="guiltYes" class="primary" type="button"></button>
+      </div>
+    </div>
+  </div>
+
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
   <script src="script.js"></script>
 </body>
