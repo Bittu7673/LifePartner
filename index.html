@@ -23,6 +23,28 @@
     .guilt-card p { margin: 0 0 20px; opacity: .9; line-height: 1.5; }
     .guilt-actions { display: flex; flex-direction: column; gap: 10px; }
     @keyframes guiltPop { from { transform: scale(.85); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+    /* Mala Bodol wedding scene */
+    .wedding-stage { width: min(100%, 440px); margin: 12px auto 8px; border-radius: 22px; overflow: hidden;
+                     border: 1px solid rgba(255,255,255,.14); box-shadow: 0 18px 50px rgba(0,0,0,.4); }
+    .wedding-stage svg { display: block; width: 100%; height: auto; }
+    .wedding-caption { min-height: 1.7em; margin: 8px 0 0; font-size: 15px; text-align: center; opacity: .95; }
+    .wedding-message { opacity: 0; transform: translateY(12px); text-align: center; margin: 8px 0 14px;
+                       transition: opacity .7s ease, transform .7s ease; }
+    .wedding-message.show { opacity: 1; transform: none; }
+    .wedding-message h2 { margin: 6px 0; }
+    .str { animation: strSway 3s ease-in-out infinite alternate; }
+    @keyframes strSway { from { transform: rotate(-2deg); } to { transform: rotate(2deg); } }
+
+    /* Flower shower */
+    .shower { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 30; }
+    .petal { position: absolute; top: 0; opacity: 0; will-change: transform;
+             animation: petalFall linear forwards; }
+    @keyframes petalFall {
+      0%   { transform: translate3d(0, -12vh, 0) rotate(0deg); opacity: 0; }
+      8%   { opacity: 1; }
+      100% { transform: translate3d(var(--sway), 112vh, 0) rotate(var(--spin)); opacity: 1; }
+    }
   </style>
 </head>
 <body>
@@ -87,13 +109,209 @@
       <button id="finalBtn" class="primary">One last thing <span>→</span></button>
     </section>
 
+    <!-- NEW: Bengali Mala Bodol scene -->
+    <section id="wedding" class="screen" aria-live="polite">
+      <div class="eyebrow">A BENGALI DREAM</div>
+      <h2 class="section-title">Mala Bodol 💐</h2>
+
+      <div class="wedding-stage">
+        <svg id="weddingSvg" viewBox="0 0 400 320" role="img" aria-label="A Bengali bride and groom exchanging flower garlands under a flower mandap">
+          <defs>
+            <linearGradient id="wsBg" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#5a0f24"/><stop offset="1" stop-color="#25081a"/>
+            </linearGradient>
+            <radialGradient id="wsGlow" cx=".5" cy=".6" r=".65">
+              <stop offset="0" stop-color="#ffcf70" stop-opacity=".5"/><stop offset="1" stop-color="#ffcf70" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+
+          <!-- Backdrop -->
+          <rect width="400" height="320" fill="url(#wsBg)"/>
+          <rect width="400" height="320" fill="url(#wsGlow)"/>
+
+          <!-- Hanging marigold strings -->
+          <g>
+            <line class="str" style="transform-origin:45px 40px"  x1="45"  y1="40" x2="45"  y2="84" stroke="#ff9f1c" stroke-width="8" stroke-linecap="round" stroke-dasharray="0.1 9"/>
+            <line class="str" style="transform-origin:95px 40px"  x1="95"  y1="40" x2="95"  y2="64" stroke="#ffd166" stroke-width="8" stroke-linecap="round" stroke-dasharray="0.1 9"/>
+            <line class="str" style="transform-origin:145px 40px" x1="145" y1="40" x2="145" y2="76" stroke="#ff9f1c" stroke-width="8" stroke-linecap="round" stroke-dasharray="0.1 9"/>
+            <line class="str" style="transform-origin:200px 40px" x1="200" y1="40" x2="200" y2="58" stroke="#ff7aa2" stroke-width="8" stroke-linecap="round" stroke-dasharray="0.1 9"/>
+            <line class="str" style="transform-origin:255px 40px" x1="255" y1="40" x2="255" y2="76" stroke="#ff9f1c" stroke-width="8" stroke-linecap="round" stroke-dasharray="0.1 9"/>
+            <line class="str" style="transform-origin:305px 40px" x1="305" y1="40" x2="305" y2="52" stroke="#ffd166" stroke-width="8" stroke-linecap="round" stroke-dasharray="0.1 9"/>
+            <line class="str" style="transform-origin:355px 40px" x1="355" y1="40" x2="355" y2="84" stroke="#ff9f1c" stroke-width="8" stroke-linecap="round" stroke-dasharray="0.1 9"/>
+          </g>
+
+          <!-- Pillars -->
+          <rect x="0" y="30" width="14" height="270" fill="#d9a21b"/>
+          <rect x="386" y="30" width="14" height="270" fill="#d9a21b"/>
+          <path d="M7,40 V296 M393,40 V296" stroke="#8a1636" stroke-width="3" stroke-dasharray="4 7"/>
+
+          <!-- Canopy valance -->
+          <rect x="0" y="0" width="400" height="30" fill="#c1121f"/>
+          <g fill="#c1121f">
+            <circle cx="10" cy="30" r="10"/><circle cx="30" cy="30" r="10"/><circle cx="50" cy="30" r="10"/><circle cx="70" cy="30" r="10"/>
+            <circle cx="90" cy="30" r="10"/><circle cx="110" cy="30" r="10"/><circle cx="130" cy="30" r="10"/><circle cx="150" cy="30" r="10"/>
+            <circle cx="170" cy="30" r="10"/><circle cx="190" cy="30" r="10"/><circle cx="210" cy="30" r="10"/><circle cx="230" cy="30" r="10"/>
+            <circle cx="250" cy="30" r="10"/><circle cx="270" cy="30" r="10"/><circle cx="290" cy="30" r="10"/><circle cx="310" cy="30" r="10"/>
+            <circle cx="330" cy="30" r="10"/><circle cx="350" cy="30" r="10"/><circle cx="370" cy="30" r="10"/><circle cx="390" cy="30" r="10"/>
+          </g>
+          <rect x="0" y="22" width="400" height="3" fill="#f4c430"/>
+          <g fill="#f4c430">
+            <circle cx="10" cy="32" r="2.2"/><circle cx="50" cy="32" r="2.2"/><circle cx="90" cy="32" r="2.2"/><circle cx="130" cy="32" r="2.2"/>
+            <circle cx="170" cy="32" r="2.2"/><circle cx="210" cy="32" r="2.2"/><circle cx="250" cy="32" r="2.2"/><circle cx="290" cy="32" r="2.2"/>
+            <circle cx="330" cy="32" r="2.2"/><circle cx="370" cy="32" r="2.2"/>
+          </g>
+
+          <!-- Floor / alpona rug -->
+          <rect x="0" y="298" width="400" height="22" fill="#4a0b1b"/>
+          <ellipse cx="200" cy="300" rx="190" ry="14" fill="#8a1636"/>
+          <ellipse cx="200" cy="302" rx="165" ry="8" fill="none" stroke="#ffffff" stroke-opacity=".4" stroke-width="2" stroke-dasharray="3 6"/>
+
+          <!-- ================= BRIDE ================= -->
+          <g transform="translate(60,30)">
+            <g id="bride">
+              <g id="brideBob">
+                <ellipse cx="0" cy="268" rx="34" ry="6" fill="#000" opacity=".28"/>
+                <!-- braid -->
+                <path d="M10,136 Q30,168 22,212" stroke="#1b1210" stroke-width="9" stroke-linecap="round" fill="none"/>
+                <circle cx="22" cy="215" r="5" fill="#f4c430"/>
+                <!-- saree skirt -->
+                <path d="M-24,172 L24,172 L35,266 L-35,266 Z" fill="#c1121f"/>
+                <path d="M-9,174 L-13,266 M5,174 L8,266 M-20,174 L-25,266 M17,174 L21,266" stroke="#8f0d17" stroke-width="1.6" fill="none"/>
+                <polygon points="-34,254 34,254 35,266 -35,266" fill="#f4c430"/>
+                <g fill="#f4c430" opacity=".9">
+                  <circle cx="-16" cy="225" r="1.8"/><circle cx="0" cy="237" r="1.8"/><circle cx="16" cy="225" r="1.8"/>
+                  <circle cx="-8" cy="205" r="1.8"/><circle cx="9" cy="208" r="1.8"/><circle cx="-24" cy="245" r="1.8"/><circle cx="24" cy="245" r="1.8"/>
+                </g>
+                <ellipse cx="-11" cy="268" rx="8" ry="3.5" fill="#e0745a"/><ellipse cx="11" cy="268" rx="8" ry="3.5" fill="#e0745a"/>
+                <!-- neck + blouse -->
+                <rect x="-5" y="132" width="10" height="16" rx="4" fill="#eebb94"/>
+                <path d="M-21,143 Q0,138 21,143 L23,176 Q0,182 -23,176 Z" fill="#7b0f1b"/>
+                <path d="M-12,141 Q0,152 12,141" stroke="#f4c430" stroke-width="2.4" fill="none"/>
+                <!-- pallu -->
+                <path d="M-22,146 L-8,141 L26,198 L12,208 Z" fill="#d62839"/>
+                <path d="M-8,141 L26,198" stroke="#f4c430" stroke-width="2.4" fill="none"/>
+                <!-- necklace -->
+                <path d="M-11,145 Q0,161 11,145" stroke="#f4c430" stroke-width="2.2" fill="none"/>
+                <circle cx="0" cy="157" r="2.6" fill="#ffd166"/>
+                <!-- arms holding the mala -->
+                <path d="M-20,148 L-24,166" stroke="#7b0f1b" stroke-width="12" stroke-linecap="round"/>
+                <path d="M20,148 L24,166" stroke="#7b0f1b" stroke-width="12" stroke-linecap="round"/>
+                <path d="M-24,166 Q-24,184 -12,192" stroke="#f1c19a" stroke-width="9" stroke-linecap="round" fill="none"/>
+                <path d="M24,166 Q24,184 12,192" stroke="#f1c19a" stroke-width="9" stroke-linecap="round" fill="none"/>
+                <circle cx="-12" cy="192" r="5.5" fill="#f1c19a"/><circle cx="12" cy="192" r="5.5" fill="#f1c19a"/>
+                <circle cx="-22" cy="178" r="2.6" fill="#f4c430"/><circle cx="22" cy="178" r="2.6" fill="#f4c430"/>
+
+                <!-- head -->
+                <g id="brideHead">
+                  <ellipse cx="0" cy="124" rx="24" ry="26" fill="#1b1210"/>
+                  <circle cx="-21" cy="124" r="4.5" fill="#f1c19a"/><circle cx="21" cy="124" r="4.5" fill="#f1c19a"/>
+                  <circle cx="-22" cy="132" r="3.4" fill="#f4c430"/><circle cx="22" cy="132" r="3.4" fill="#f4c430"/>
+                  <circle cx="0" cy="120" r="21" fill="#f6cba6"/>
+                  <path d="M-21,116 Q-22,95 0,95 Q22,95 21,116 Q11,103 0,104 Q-11,103 -21,116 Z" fill="#1b1210"/>
+                  <!-- shola crown -->
+                  <path d="M-21,101 Q0,91 21,101 L21,94 Q0,84 -21,94 Z" fill="#fff6da" stroke="#d4a017" stroke-width="1.3"/>
+                  <path d="M-20,94 L-23,70 L-13,84 L-10,58 L-4,82 L0,48 L4,82 L10,58 L13,84 L23,70 L20,94 Z" fill="#fff6da" stroke="#d4a017" stroke-width="1.3" stroke-linejoin="round"/>
+                  <g fill="#f4c430"><circle cx="-23" cy="69" r="2.4"/><circle cx="-10" cy="57" r="2.4"/><circle cx="0" cy="47" r="2.8"/><circle cx="10" cy="57" r="2.4"/><circle cx="23" cy="69" r="2.4"/></g>
+                  <g fill="#ff7aa2"><circle cx="-9" cy="92" r="1.8"/><circle cx="0" cy="90" r="1.8"/><circle cx="9" cy="92" r="1.8"/></g>
+                  <!-- face -->
+                  <circle cx="0" cy="108" r="2.4" fill="#d00000"/>
+                  <g fill="#fff"><circle cx="-12" cy="106" r="1.2"/><circle cx="-8" cy="104" r="1.2"/><circle cx="8" cy="104" r="1.2"/><circle cx="12" cy="106" r="1.2"/>
+                    <circle cx="-16" cy="127" r="1.2"/><circle cx="-14" cy="132" r="1.2"/><circle cx="16" cy="127" r="1.2"/><circle cx="14" cy="132" r="1.2"/></g>
+                  <path d="M-12,116 Q-7.5,113.5 -3.5,116 M3.5,116 Q7.5,113.5 12,116" stroke="#2b1a14" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+                  <circle cx="-7.5" cy="122" r="2.5" fill="#2b1a14"/><circle cx="7.5" cy="122" r="2.5" fill="#2b1a14"/>
+                  <circle cx="-6.7" cy="121.2" r=".8" fill="#fff"/><circle cx="8.3" cy="121.2" r=".8" fill="#fff"/>
+                  <circle cx="3.6" cy="128.4" r="1.8" fill="none" stroke="#f4c430" stroke-width="1"/>
+                  <path d="M-7,130.5 Q0,137 7,130.5" stroke="#9c2a2a" stroke-width="2" fill="none" stroke-linecap="round"/>
+                  <circle cx="-14" cy="128" r="3.6" fill="#ff8a8a" opacity=".4"/><circle cx="14" cy="128" r="3.6" fill="#ff8a8a" opacity=".4"/>
+                </g>
+              </g>
+            </g>
+          </g>
+
+          <!-- ================= GROOM ================= -->
+          <g transform="translate(300,30)">
+            <g id="groom">
+              <ellipse cx="0" cy="268" rx="36" ry="6" fill="#000" opacity=".28"/>
+              <!-- dhuti -->
+              <path d="M-27,204 L27,204 L33,266 L-33,266 Z" fill="#fffaf0"/>
+              <path d="M-8,206 L-10,266 M6,206 L9,266 M-18,206 L-21,266 M17,206 L20,266" stroke="#e6d9b8" stroke-width="1.6" fill="none"/>
+              <polygon points="-32,256 32,256 33,266 -33,266" fill="#d4a017"/>
+              <ellipse cx="-12" cy="268" rx="9" ry="4" fill="#6b3f1d"/><ellipse cx="12" cy="268" rx="9" ry="4" fill="#6b3f1d"/>
+              <!-- neck + kurta -->
+              <rect x="-6" y="124" width="12" height="16" rx="4" fill="#e0ab7a"/>
+              <path d="M-29,136 Q0,128 29,136 L33,216 Q0,224 -33,216 Z" fill="#f7dc8e"/>
+              <path d="M-33,216 Q0,224 33,216" stroke="#c9a227" stroke-width="3" fill="none"/>
+              <path d="M0,136 L0,198" stroke="#c9a227" stroke-width="2"/>
+              <g fill="#b8860b"><circle cx="0" cy="150" r="2"/><circle cx="0" cy="164" r="2"/><circle cx="0" cy="178" r="2"/></g>
+              <path d="M-9,131 Q0,142 9,131" stroke="#c9a227" stroke-width="3" fill="none"/>
+              <!-- shawl -->
+              <path d="M-30,138 L-12,133 L34,208 L18,216 Z" fill="#b3122e"/>
+              <path d="M-12,133 L34,208" stroke="#f4c430" stroke-width="2.2" fill="none"/>
+              <!-- arms -->
+              <path d="M-28,142 Q-42,168 -34,198" stroke="#f7dc8e" stroke-width="13" stroke-linecap="round" fill="none"/>
+              <path d="M28,142 Q42,168 34,198" stroke="#f7dc8e" stroke-width="13" stroke-linecap="round" fill="none"/>
+              <circle cx="-34" cy="203" r="6.5" fill="#efc29a"/><circle cx="34" cy="203" r="6.5" fill="#efc29a"/>
+
+              <!-- head -->
+              <g id="groomHead">
+                <circle cx="-24" cy="110" r="5" fill="#e8b98a"/><circle cx="24" cy="110" r="5" fill="#e8b98a"/>
+                <circle cx="0" cy="108" r="24" fill="#efc29a"/>
+                <path d="M-24,104 Q-26,82 0,82 Q26,82 24,104 Q14,93 0,93 Q-14,93 -24,104 Z" fill="#1b1210"/>
+                <!-- topor -->
+                <path d="M-24,92 L-19,76 L19,76 L24,92 Z" fill="#fff6da" stroke="#d4a017" stroke-width="1.4" stroke-linejoin="round"/>
+                <path d="M-16,76 L-11,58 L11,58 L16,76 Z" fill="#fff6da" stroke="#d4a017" stroke-width="1.4" stroke-linejoin="round"/>
+                <path d="M-8,58 L0,32 L8,58 Z" fill="#fff6da" stroke="#d4a017" stroke-width="1.4" stroke-linejoin="round"/>
+                <circle cx="0" cy="30" r="3.2" fill="#f4c430"/>
+                <g fill="#d4a017"><circle cx="-13" cy="84" r="1.8"/><circle cx="0" cy="84" r="1.8"/><circle cx="13" cy="84" r="1.8"/><circle cx="0" cy="67" r="1.6"/></g>
+                <!-- face -->
+                <circle cx="0" cy="99" r="2" fill="#d00000"/>
+                <g fill="#fff"><circle cx="-9" cy="98" r="1.1"/><circle cx="-4.5" cy="97.5" r="1.1"/><circle cx="4.5" cy="97.5" r="1.1"/><circle cx="9" cy="98" r="1.1"/></g>
+                <path d="M-13,104.5 Q-8.5,102 -4.5,104.5 M4.5,104.5 Q8.5,102 13,104.5" stroke="#2b1a14" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+                <circle cx="-8.5" cy="110" r="2.6" fill="#2b1a14"/><circle cx="8.5" cy="110" r="2.6" fill="#2b1a14"/>
+                <circle cx="-7.7" cy="109.2" r=".8" fill="#fff"/><circle cx="9.3" cy="109.2" r=".8" fill="#fff"/>
+                <path d="M0,112 Q-1.8,117 .4,117.4" stroke="#b9805a" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+                <path d="M-8,119.5 Q0,127 8,119.5" stroke="#7a2a22" stroke-width="2" fill="none" stroke-linecap="round"/>
+                <circle cx="-15" cy="117" r="4" fill="#ff8a8a" opacity=".4"/><circle cx="15" cy="117" r="4" fill="#ff8a8a" opacity=".4"/>
+              </g>
+            </g>
+          </g>
+
+          <!-- Heart between the couple -->
+          <text id="sceneHeart" x="252" y="100" text-anchor="middle" font-size="30" opacity="0">💖</text>
+
+          <!-- Garlands (drawn on top, centred on their own origin) -->
+          <g id="malaB" style="transform: translate(60px, 242px) scale(0.8)">
+            <ellipse rx="22" ry="28" pathLength="154" fill="none" stroke="#ff9f1c" stroke-width="10" stroke-linecap="round" stroke-dasharray="0.1 10.9"/>
+            <ellipse rx="22" ry="28" pathLength="154" fill="none" stroke="#fff3c4" stroke-width="5" stroke-linecap="round" stroke-dasharray="0.1 10.9" stroke-dashoffset="-5.5"/>
+            <path d="M0,28 L0,40" stroke="#e07a00" stroke-width="1.6"/>
+            <circle cx="0" cy="43" r="4.5" fill="#ff9f1c"/><circle cx="-5" cy="40" r="3" fill="#fff3c4"/><circle cx="5" cy="40" r="3" fill="#fff3c4"/>
+          </g>
+          <g id="malaG" style="transform: translate(266px, 252px) scale(0.8)">
+            <ellipse rx="22" ry="28" pathLength="154" fill="none" stroke="#e63946" stroke-width="10" stroke-linecap="round" stroke-dasharray="0.1 10.9"/>
+            <ellipse rx="22" ry="28" pathLength="154" fill="none" stroke="#ffb3c1" stroke-width="5" stroke-linecap="round" stroke-dasharray="0.1 10.9" stroke-dashoffset="-5.5"/>
+            <path d="M0,28 L0,40" stroke="#b3122e" stroke-width="1.6"/>
+            <circle cx="0" cy="43" r="4.5" fill="#e63946"/><circle cx="-5" cy="40" r="3" fill="#ffb3c1"/><circle cx="5" cy="40" r="3" fill="#ffb3c1"/>
+          </g>
+        </svg>
+      </div>
+
+      <p id="weddingCaption" class="wedding-caption"></p>
+
+      <div id="weddingMessage" class="wedding-message">
+        <h2>শুভ মালাবদল! 💐</h2>
+        <p class="lead small-lead">Shubho Mala Bodol ❤️ Garlands exchanged, hearts exchanged. Thank you for saying Yes, you just made this little dream feel a bit more real. (Don't worry, the real wedding is far away. Let's start with a coffee first ☕😄)</p>
+      </div>
+
+      <button id="weddingNextBtn" class="primary hidden">One last step 💌 <span>→</span></button>
+    </section>
+
     <section id="final" class="screen">
       <div class="eyebrow">UNTIL THAT DAY</div>
       <div class="heart-mark">♡</div>
       <h1>From a simple online hello<br><em>to a beautiful dream.</em></h1>
       <p class="lead">Maybe we haven't met yet, but I hope one day we can turn these little dreams into real memories.</p>
       <p class="signature">Made with care, just for you. ❤️</p>
-      <p class="tiny">Tap below to send me your answers 💌</p>
+      <p class="tiny">Now tell me everything. Tap below to send me your answers 💌</p>
       <button id="shareBtn" class="primary">Send my answers on WhatsApp 💬</button>
       <button id="restartBtn" class="text-button">Watch our little story again</button>
     </section>
@@ -111,7 +329,12 @@
     </div>
   </div>
 
+  <div id="shower" class="shower" aria-hidden="true"></div>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Optional background song: put a file named song.mp3 next to this page. Nothing happens if it is missing. -->
+  <audio id="bgMusic" src="song.mp3" loop preload="auto"></audio>
+
   <script src="script.js"></script>
 </body>
 </html>

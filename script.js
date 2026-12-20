@@ -64,9 +64,10 @@ function startProposalSite() {
   let noCount = 0;
 
   function showScreen(name) {
-    ["intro", "questions", "proposal", "celebration", "final"].forEach((id) => {
+    ["intro", "questions", "proposal", "celebration", "wedding", "final"].forEach((id) => {
       $(id).classList.toggle("active", id === name);
     });
+    if (name !== "wedding") clearShower();
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
@@ -95,6 +96,7 @@ function startProposalSite() {
       "",
       ...questionLines,
       "",
+      "💐 We even did the Mala Bodol!",
       `Her response: ${response}`
     ].join("\n");
 
@@ -210,6 +212,159 @@ function startProposalSite() {
     }
   });
 
+  /* ---------- Flower shower ---------- */
+  let showerTimer = 0;
+
+  function clearShower() {
+    window.clearTimeout(showerTimer);
+    $("shower").replaceChildren();
+  }
+
+  function startShower() {
+    const layer = $("shower");
+    layer.replaceChildren();
+
+    const icons = ["🌸", "🌺", "🌼", "🌹", "🏵️", "💮", "🌷", "❤️", "✨"];
+    const reduced = window.matchMedia &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const count = reduced ? 18 : 70;
+
+    for (let i = 0; i < count; i += 1) {
+      const petal = document.createElement("span");
+      petal.className = "petal";
+      petal.textContent = icons[Math.floor(Math.random() * icons.length)];
+      petal.style.left = `${Math.random() * 100}%`;
+      petal.style.fontSize = `${16 + Math.random() * 20}px`;
+      petal.style.animationDuration = `${4.5 + Math.random() * 4}s`;
+      petal.style.animationDelay = `${Math.random() * 5}s`;
+      petal.style.setProperty("--sway", `${Math.round(Math.random() * 160 - 80)}px`);
+      petal.style.setProperty("--spin", `${Math.round((Math.random() * 2 - 1) * 540)}deg`);
+      layer.appendChild(petal);
+    }
+
+    window.clearTimeout(showerTimer);
+    showerTimer = window.setTimeout(clearShower, 14000);
+  }
+
+  /* ---------- Mala Bodol scene ---------- */
+  const sleep = (ms) => new Promise((resolve) => window.setTimeout(resolve, ms));
+  let weddingRun = 0;
+
+  const WALK = 145; // how far the bride walks toward the groom (SVG units)
+  const wedIds = ["bride", "brideBob", "brideHead", "groomHead", "malaB", "malaG", "sceneHeart"];
+
+  function setCaption(text) {
+    $("weddingCaption").textContent = text;
+  }
+
+  function resetWedding() {
+    weddingRun += 1;
+    wedIds.forEach((id) => {
+      const el = $(id);
+      if (el && el.getAnimations) el.getAnimations().forEach((a) => a.cancel());
+    });
+    $("malaB").style.transform = "translate(60px, 242px) scale(0.8)";
+    $("malaG").style.transform = "translate(266px, 252px) scale(0.8)";
+    $("weddingMessage").classList.remove("show");
+    $("weddingNextBtn").classList.add("hidden");
+    setCaption("");
+    clearShower();
+  }
+
+  async function playWedding() {
+    resetWedding();
+    const run = weddingRun;
+    const alive = () => run === weddingRun;
+
+    try {
+      setCaption("Here comes the bride… 💐");
+      await sleep(900);
+      if (!alive()) return;
+
+      // 1. The bride walks to the groom carrying her mala.
+      const walk = { duration: 2800, easing: "ease-in-out", fill: "forwards" };
+      const bob = $("brideBob").animate(
+        [{ transform: "translateY(0)" }, { transform: "translateY(-5px)" }],
+        { duration: 300, iterations: Infinity, direction: "alternate", easing: "ease-in-out" }
+      );
+      await Promise.all([
+        $("bride").animate(
+          [{ transform: "translateX(0)" }, { transform: `translateX(${WALK}px)` }], walk
+        ).finished,
+        $("malaB").animate(
+          [{ transform: "translate(60px, 242px) scale(0.8)" },
+           { transform: `translate(${60 + WALK}px, 242px) scale(0.8)` }], walk
+        ).finished
+      ]);
+      bob.cancel();
+      if (!alive()) return;
+
+      // 2. The bride garlands the groom, and he bows his head.
+      setCaption("She welcomes him with her mala 💐");
+      await sleep(500);
+      if (!alive()) return;
+
+      const t1 = 2200;
+      $("groomHead").animate([
+        { transform: "translateY(0)" },
+        { offset: 0.35, transform: "translateY(0)" },
+        { offset: 0.55, transform: "translateY(12px)" },
+        { offset: 0.85, transform: "translateY(12px)" },
+        { transform: "translateY(0)" }
+      ], { duration: t1, easing: "ease-in-out" });
+
+      await $("malaB").animate([
+        { transform: `translate(${60 + WALK}px, 242px) scale(0.8)`, easing: "ease-out" },
+        { offset: 0.4, transform: "translate(262px, 100px) scale(0.88)", easing: "ease-in-out" },
+        { offset: 0.65, transform: "translate(300px, 72px) scale(0.85)", easing: "ease-in" },
+        { transform: "translate(300px, 190px) scale(1)" }
+      ], { duration: t1, fill: "forwards" }).finished;
+      if (!alive()) return;
+      await sleep(700);
+      if (!alive()) return;
+
+      // 3. The groom takes his mala and garlands the bride.
+      setCaption("And now he returns the love 🌹");
+      await sleep(400);
+      if (!alive()) return;
+
+      const t2 = 2200;
+      $("brideHead").animate([
+        { transform: "translateY(0)" },
+        { offset: 0.35, transform: "translateY(0)" },
+        { offset: 0.55, transform: "translateY(10px)" },
+        { offset: 0.85, transform: "translateY(10px)" },
+        { transform: "translateY(0)" }
+      ], { duration: t2, easing: "ease-in-out" });
+
+      await $("malaG").animate([
+        { transform: "translate(266px, 252px) scale(0.8)", easing: "ease-out" },
+        { offset: 0.4, transform: "translate(238px, 124px) scale(0.88)", easing: "ease-in-out" },
+        { offset: 0.65, transform: `translate(${60 + WALK}px, 92px) scale(0.85)`, easing: "ease-in" },
+        { transform: `translate(${60 + WALK}px, 198px) scale(1)` }
+      ], { duration: t2, fill: "forwards" }).finished;
+      if (!alive()) return;
+
+      // 4. Celebration: heart, flower shower and the cute message.
+      setCaption("");
+      $("sceneHeart").animate([
+        { opacity: 0, transform: "translateY(10px)" },
+        { opacity: 1, transform: "translateY(0)" }
+      ], { duration: 900, fill: "forwards", easing: "ease-out" });
+      startShower();
+
+      await sleep(600);
+      if (!alive()) return;
+      $("weddingMessage").classList.add("show");
+
+      await sleep(1500);
+      if (!alive()) return;
+      $("weddingNextBtn").classList.remove("hidden");
+    } catch (error) {
+      // An animation was cancelled (restart or leaving the page). Nothing to do.
+    }
+  }
+
   /* ---------- Navigation ---------- */
   $("startBtn").addEventListener("click", () => {
     questionIndex = 0;
@@ -237,8 +392,16 @@ function startProposalSite() {
     }
   });
 
+  // Celebration video page -> Mala Bodol scene
   $("finalBtn").addEventListener("click", () => {
     $("celebrationVideo").pause();
+    showScreen("wedding");
+    playWedding();
+  });
+
+  // Mala Bodol scene -> WhatsApp page
+  $("weddingNextBtn").addEventListener("click", () => {
+    weddingRun += 1;
     showScreen("final");
   });
 
@@ -255,8 +418,24 @@ function startProposalSite() {
     $("yesBtn").style.transform = "";
     noCount = 0;
     closeGuilt();
+    resetWedding();
     showScreen("intro");
   });
+
+  /* ---------- Optional background song (song.mp3 next to index.html) ---------- */
+  const music = $("bgMusic");
+  if (music) {
+    music.volume = 0.4;
+    $("startBtn").addEventListener("click", () => {
+      music.play().catch(() => {});
+    });
+    ["proposalVideo", "celebrationVideo"].forEach((id) => {
+      const v = $(id);
+      v.addEventListener("play", () => music.pause());
+      v.addEventListener("pause", () => { if (!v.ended) music.play().catch(() => {}); });
+      v.addEventListener("ended", () => music.play().catch(() => {}));
+    });
+  }
 
   setupVideo("proposalVideo", "proposalFallback");
   setupVideo("celebrationVideo", "celebrationFallback");
