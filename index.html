@@ -41,6 +41,16 @@
     #malaB.grabbable .halo { animation: haloPulse 1s ease-in-out infinite alternate; }
     @keyframes haloPulse { from { opacity: .1; } to { opacity: .95; } }
     #dropZone { transition: opacity .2s; }
+    .confetti { position: absolute; width: 8px; height: 14px; border-radius: 2px; will-change: transform; }
+    .heart-rise { position: absolute; top: 72%; opacity: 0; animation: heartRise 3.4s ease-out forwards; }
+    @keyframes heartRise {
+      0%   { transform: translateY(0) scale(.6); opacity: 0; }
+      15%  { opacity: 1; }
+      100% { transform: translateY(-58vh) scale(1.25); opacity: 0; }
+    }
+    .wedding-message.show h2 { animation: popIn .9s cubic-bezier(.2, 1.4, .4, 1); }
+    @keyframes popIn { from { transform: scale(.6); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+    .sound-row { text-align: center; margin: -4px 0 4px; }
     .str { animation: strSway 3s ease-in-out infinite alternate; }
     @keyframes strSway { from { transform: rotate(-2deg); } to { transform: rotate(2deg); } }
 
@@ -121,6 +131,7 @@
     <section id="wedding" class="screen" aria-live="polite">
       <div class="eyebrow">A BENGALI DREAM</div>
       <h2 class="section-title">Mala Bodol 💐</h2>
+      <div class="sound-row"><button id="soundBtn" class="text-button" type="button">🔊 Shehnai on</button></div>
 
       <div class="wedding-stage">
         <svg id="weddingSvg" viewBox="0 0 400 320" role="img" aria-label="A Bengali bride and groom exchanging flower garlands under a flower mandap">
@@ -346,6 +357,9 @@
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <!-- Optional background song: put a file named song.mp3 next to this page. Nothing happens if it is missing. -->
+  <!-- Optional real shehnai recording: put a file named shehnai.mp3 next to this page.
+       If it is missing, the page plays a built-in shehnai-style tune instead. -->
+  <audio id="shehnaiAudio" src="shehnai.mp3" loop preload="auto"></audio>
   <audio id="bgMusic" src="song.mp3" loop preload="auto"></audio>
 
   <script src="script.js"></script>
